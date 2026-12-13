@@ -12,6 +12,11 @@ const { ok } = require('./utils/apiResponse');
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const timetableRoutes = require('./routes/timetableRoutes');
+const attendanceRoutes = require('./routes/attendanceRoutes');
+const announcementRoutes = require('./routes/announcementRoutes');
+const { assignmentRouter, submissionRouter } = require('./routes/assignmentRoutes');
+const { gradeRouter, reportCardRouter } = require('./routes/gradeRoutes');
+const dashboardRoutes = require('./routes/dashboardRoutes');
 
 function createApp() {
   const app = express();
@@ -62,6 +67,13 @@ function createApp() {
   app.use('/api/v1/auth', authRoutes);
   app.use('/api/v1/admin', adminRoutes);
   app.use('/api/v1/timetable', timetableRoutes);
+  app.use('/api/v1/attendance', attendanceRoutes);
+  app.use('/api/v1/announcements', announcementRoutes);
+  app.use('/api/v1/assignments', assignmentRouter);
+  app.use('/api/v1/submissions', submissionRouter);
+  app.use('/api/v1/grades', gradeRouter);
+  app.use('/api/v1/report-card', reportCardRouter);
+  app.use('/api/v1/dashboard', dashboardRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
