@@ -134,6 +134,7 @@ export const adminApi = {
   courseAssignments: () => unwrap(api.get('/admin/course-assignments')),
   createCourseAssignment: (payload) => unwrap(api.post('/admin/course-assignments', payload)),
   createTimetable: (payload) => unwrap(api.post('/admin/timetable', payload)),
+  updateTimetable: (id, payload) => unwrap(api.put(`/admin/timetable/${id}`, payload)),
   deleteTimetable: (id) => unwrap(api.delete(`/admin/timetable/${id}`)),
   settings: () => unwrap(api.get('/admin/settings')),
   updateSettings: (payload) => unwrap(api.put('/admin/settings', payload)),

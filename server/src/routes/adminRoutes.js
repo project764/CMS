@@ -104,6 +104,22 @@ router.post(
   ),
   adminController.createTimetableEntry
 );
+router.put(
+  '/timetable/:id',
+  validate(
+    z.object({
+      classId: z.string().optional(),
+      subjectId: z.string().optional(),
+      teacherId: z.string().optional(),
+      dayOfWeek: z.coerce.number().min(0).max(6).optional(),
+      period: z.coerce.number().min(1).optional(),
+      startTime: z.string().optional(),
+      endTime: z.string().optional(),
+      room: z.string().optional(),
+    })
+  ),
+  adminController.updateTimetableEntry
+);
 router.delete('/timetable/:id', adminController.deleteTimetableEntry);
 
 router.get('/settings', adminController.getSettings);

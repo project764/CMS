@@ -281,6 +281,30 @@ async function createTimetableEntry(req, res, next) {
   }
 }
 
+async function updateTimetableEntry(req, res, next) {
+  try {
+    const { classId, subjectId, teacherId, dayOfWeek, period, startTime, endTime, room } = req.body;
+    const item = await TimetableEntry.findByIdAndUpdate(
+      req.params.id,
+      {
+        ...(classId && { class: classId }),
+        ...(subjectId && { subject: subjectId }),
+        ...(teacherId && { teacher: teacherId }),
+        ...(dayOfWeek !== undefined && { dayOfWeek }),
+        ...(period !== undefined && { period }),
+        ...(startTime && { startTime }),
+        ...(endTime && { endTime }),
+        ...(room !== undefined && { room }),
+      },
+      { new: true }
+    );
+    if (!item) return next(new AppError(404, 'NOT_FOUND', 'Timetable entry not found'));
+    return ok(res, item, 'Timetable entry updated');
+  } catch (err) {
+    return next(err);
+  }
+}
+
 async function deleteTimetableEntry(req, res, next) {
   try {
     await TimetableEntry.findByIdAndDelete(req.params.id);
@@ -377,6 +401,7 @@ module.exports = {
   listCourseAssignments,
   createCourseAssignment,
   createTimetableEntry,
+  updateTimetableEntry,
   deleteTimetableEntry,
   getSettings,
   updateSettings,

@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { adminApi } from '../../api/services';
+import { adminApi, timetableApi } from '../../api/services';
 import { LoadingState, ErrorAlert, PageHeader } from '../../components/CommonUI';
+
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 export default function AdminConsole() {
   const qc = useQueryClient();
@@ -17,12 +19,30 @@ export default function AdminConsole() {
   const [studentId, setStudentId] = useState('');
   const [msg, setMsg] = useState('');
 
+  // Timetable state
+  const [ttFilterClass, setTtFilterClass] = useState('');
+  const [editingSlotId, setEditingSlotId] = useState('');
+  const [ttClassId, setTtClassId] = useState('');
+  const [ttSubjectId, setTtSubjectId] = useState('');
+  const [ttTeacherId, setTtTeacherId] = useState('');
+  const [ttDay, setTtDay] = useState(1);
+  const [ttPeriod, setTtPeriod] = useState(1);
+  const [ttStart, setTtStart] = useState('09:00');
+  const [ttEnd, setTtEnd] = useState('10:00');
+  const [ttRoom, setTtRoom] = useState('LH-201');
+
   const { data: usersRes, isLoading } = useQuery({ queryKey: ['admin-users'], queryFn: () => adminApi.users() });
   const { data: deptsRes } = useQuery({ queryKey: ['admin-depts'], queryFn: adminApi.departments });
   const { data: classesRes } = useQuery({ queryKey: ['admin-classes'], queryFn: adminApi.classes });
+  const { data: subjectsRes } = useQuery({ queryKey: ['admin-subjects'], queryFn: adminApi.subjects });
+  const { data: teachersRes } = useQuery({ queryKey: ['admin-teachers'], queryFn: adminApi.teachers });
   const { data: studentsRes } = useQuery({ queryKey: ['admin-students'], queryFn: adminApi.students });
   const { data: parentsRes } = useQuery({ queryKey: ['admin-parents'], queryFn: adminApi.parents });
   const { data: auditRes } = useQuery({ queryKey: ['admin-audit'], queryFn: adminApi.auditLogs });
+  const { data: ttRes } = useQuery({
+    queryKey: ['admin-timetable', ttFilterClass],
+    queryFn: () => timetableApi.list(ttFilterClass ? { class: ttFilterClass } : undefined),
+  });
 
   const createUserMut = useMutation({
     mutationFn: (e) => {
@@ -78,18 +98,70 @@ export default function AdminConsole() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ['admin-users'] }),
   });
 
+  const saveTtMut = useMutation({
+    mutationFn: (e) => {
+      e.preventDefault();
+      const payload = {
+        classId: ttClassId || classesRes?.data?.[0]?._id,
+        subjectId: ttSubjectId || subjectsRes?.data?.[0]?._id,
+        teacherId: ttTeacherId || teachersRes?.data?.[0]?._id,
+        dayOfWeek: Number(ttDay),
+        period: Number(ttPeriod),
+        startTime: ttStart,
+        endTime: ttEnd,
+        room: ttRoom,
+      };
+      return editingSlotId
+        ? adminApi.updateTimetable(editingSlotId, payload)
+        : adminApi.createTimetable(payload);
+    },
+    onSuccess: () => {
+      setMsg(editingSlotId ? 'Timetable slot updated.' : 'Timetable slot added.');
+      setEditingSlotId('');
+      qc.invalidateQueries({ queryKey: ['admin-timetable'] });
+      qc.invalidateQueries({ queryKey: ['timetable'] });
+    },
+  });
+
+  const deleteTtMut = useMutation({
+    mutationFn: adminApi.deleteTimetable,
+    onSuccess: () => {
+      setMsg('Timetable slot removed.');
+      qc.invalidateQueries({ queryKey: ['admin-timetable'] });
+      qc.invalidateQueries({ queryKey: ['timetable'] });
+    },
+  });
+
+  const startEditSlot = (slot) => {
+    setEditingSlotId(slot._id);
+    setTtClassId(slot.class?._id || '');
+    setTtSubjectId(slot.subject?._id || '');
+    setTtTeacherId(slot.teacher?._id || '');
+    setTtDay(slot.dayOfWeek);
+    setTtPeriod(slot.period || 1);
+    setTtStart(slot.startTime);
+    setTtEnd(slot.endTime);
+    setTtRoom(slot.room || '');
+  };
+
   if (isLoading) return <LoadingState text="Loading Admin Console..." />;
+
+  const classes = classesRes?.data || [];
+  const subjects = subjectsRes?.data || [];
+  const teachers = teachersRes?.data || [];
+  const timetableEntries = ttRes?.data || [];
 
   return (
     <div>
-      <PageHeader title="Admin Console" subtitle="Manage users, CSV imports, parent-student links, academics, and audit logs." />
+      <PageHeader title="Admin Console" subtitle="Manage users, CSV imports, parent-student links, timetable, and audit logs." />
 
       {msg && <div className="alert alert-success py-2">{msg}</div>}
-      <ErrorAlert error={createUserMut.error || importMut.error || linkMut.error} />
+      <ErrorAlert error={createUserMut.error || importMut.error || linkMut.error || saveTtMut.error || deleteTtMut.error} />
 
       <ul className="nav nav-pills mb-3">
         {[
           { id: 'users', label: 'Users & CSV' },
+          { id: 'timetable', label: 'Timetable' },
           { id: 'links', label: 'Parent Links' },
           { id: 'audit', label: 'Audit Logs' },
         ].map((t) => (
@@ -128,7 +200,7 @@ export default function AdminConsole() {
                 )}
                 {role === 'student' && (
                   <select className="form-select mb-2" value={classId} onChange={(e) => setClassId(e.target.value)}>
-                    {(classesRes?.data || []).map((c) => (
+                    {classes.map((c) => (
                       <option key={c._id} value={c._id}>{c.name}</option>
                     ))}
                   </select>
@@ -179,6 +251,121 @@ export default function AdminConsole() {
                           >
                             {u.isActive ? 'Deactivate' : 'Activate'}
                           </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === 'timetable' && (
+        <div className="row g-4">
+          <div className="col-lg-4">
+            <div className="hr-card p-3">
+              <h6>{editingSlotId ? 'Edit Timetable Slot' : 'Add Timetable Slot'}</h6>
+              <form onSubmit={(e) => saveTtMut.mutate(e)}>
+                <div className="mb-2">
+                  <label htmlFor="ttClass" className="form-label small">Class</label>
+                  <select id="ttClass" className="form-select form-select-sm" value={ttClassId || classes[0]?._id || ''} onChange={(e) => setTtClassId(e.target.value)}>
+                    {classes.map((c) => (
+                      <option key={c._id} value={c._id}>{c.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="mb-2">
+                  <label htmlFor="ttSubject" className="form-label small">Subject</label>
+                  <select id="ttSubject" className="form-select form-select-sm" value={ttSubjectId || subjects[0]?._id || ''} onChange={(e) => setTtSubjectId(e.target.value)}>
+                    {subjects.map((s) => (
+                      <option key={s._id} value={s._id}>{s.code} — {s.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="mb-2">
+                  <label htmlFor="ttTeacher" className="form-label small">Teacher</label>
+                  <select id="ttTeacher" className="form-select form-select-sm" value={ttTeacherId || teachers[0]?._id || ''} onChange={(e) => setTtTeacherId(e.target.value)}>
+                    {teachers.map((t) => (
+                      <option key={t._id} value={t._id}>{t.user?.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="row g-2 mb-2">
+                  <div className="col-7">
+                    <label htmlFor="ttDay" className="form-label small">Day</label>
+                    <select id="ttDay" className="form-select form-select-sm" value={ttDay} onChange={(e) => setTtDay(Number(e.target.value))}>
+                      {[1, 2, 3, 4, 5, 0, 6].map((d) => (
+                        <option key={d} value={d}>{DAYS[d]}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="col-5">
+                    <label htmlFor="ttPeriod" className="form-label small">Period</label>
+                    <input id="ttPeriod" type="number" min={1} max={10} className="form-control form-control-sm" value={ttPeriod} onChange={(e) => setTtPeriod(Number(e.target.value))} />
+                  </div>
+                </div>
+                <div className="row g-2 mb-2">
+                  <div className="col-6">
+                    <label htmlFor="ttStart" className="form-label small">Start</label>
+                    <input id="ttStart" className="form-control form-control-sm" value={ttStart} onChange={(e) => setTtStart(e.target.value)} required />
+                  </div>
+                  <div className="col-6">
+                    <label htmlFor="ttEnd" className="form-label small">End</label>
+                    <input id="ttEnd" className="form-control form-control-sm" value={ttEnd} onChange={(e) => setTtEnd(e.target.value)} required />
+                  </div>
+                </div>
+                <div className="mb-3">
+                  <label htmlFor="ttRoom" className="form-label small">Room</label>
+                  <input id="ttRoom" className="form-control form-control-sm" value={ttRoom} onChange={(e) => setTtRoom(e.target.value)} />
+                </div>
+                <div className="d-flex gap-2">
+                  <button type="submit" className="btn btn-indigo btn-sm flex-grow-1" disabled={saveTtMut.isPending}>
+                    {editingSlotId ? 'Update Slot' : 'Add Slot'}
+                  </button>
+                  {editingSlotId && (
+                    <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setEditingSlotId('')}>
+                      Cancel
+                    </button>
+                  )}
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div className="col-lg-8">
+            <div className="hr-card p-3">
+              <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <h6 className="mb-0">Schedule Slots ({timetableEntries.length})</h6>
+                <select className="form-select form-select-sm" style={{ width: 'auto' }} value={ttFilterClass} onChange={(e) => setTtFilterClass(e.target.value)}>
+                  <option value="">All Classes</option>
+                  {classes.map((c) => (
+                    <option key={c._id} value={c._id}>{c.name}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="table-responsive">
+                <table className="table table-sm align-middle">
+                  <thead><tr><th>Day</th><th>Time</th><th>Class</th><th>Subject</th><th>Teacher</th><th>Room</th><th>Actions</th></tr></thead>
+                  <tbody>
+                    {timetableEntries.map((slot) => (
+                      <tr key={slot._id}>
+                        <td className="small fw-semibold">{DAYS[slot.dayOfWeek]} (P{slot.period})</td>
+                        <td className="small">{slot.startTime}-{slot.endTime}</td>
+                        <td className="small">{slot.class?.name}</td>
+                        <td className="small">{slot.subject?.code}</td>
+                        <td className="small">{slot.teacher?.user?.name}</td>
+                        <td className="small">{slot.room || '-'}</td>
+                        <td>
+                          <div className="d-flex gap-1">
+                            <button type="button" className="btn btn-outline-primary btn-sm" onClick={() => startEditSlot(slot)}>
+                              Edit
+                            </button>
+                            <button type="button" className="btn btn-outline-danger btn-sm" onClick={() => deleteTtMut.mutate(slot._id)}>
+                              Delete
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))}

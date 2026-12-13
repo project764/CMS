@@ -132,6 +132,23 @@ describe('Admin Setup, CSV Import, Parent Linking & Timetable', () => {
     expect(viewTt.status).toBe(200);
     expect(viewTt.body.data.length).toBe(1);
 
+    const editTt = await request(app)
+      .put(`/api/v1/admin/timetable/${ttRes.body.data._id}`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        classId,
+        subjectId,
+        teacherId,
+        dayOfWeek: 2,
+        period: 2,
+        startTime: '10:15',
+        endTime: '11:15',
+        room: 'LH-305',
+      });
+    expect(editTt.status).toBe(200);
+    expect(editTt.body.data.room).toBe('LH-305');
+    expect(editTt.body.data.dayOfWeek).toBe(2);
+
     const csv = [
       'name,email,role,rollNo,classId,department,semester,admissionYear',
       `Diya Patel,diya@homeroom.edu,student,CS24002,${classId},${deptId},3,2024`,
