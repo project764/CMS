@@ -19,6 +19,9 @@ const { gradeRouter, reportCardRouter } = require('./routes/gradeRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const { messageRouter, notificationRouter } = require('./routes/communicationRoutes');
 const parentRoutes = require('./routes/parentRoutes');
+const feeRoutes = require('./routes/feeRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
+const reportRoutes = require('./routes/reportRoutes');
 
 function createApp() {
   const app = express();
@@ -79,6 +82,9 @@ function createApp() {
   app.use('/api/v1/messages', messageRouter);
   app.use('/api/v1/notifications', notificationRouter);
   app.use('/api/v1/parent', parentRoutes);
+  app.use('/api/v1/fees', feeRoutes);
+  app.use('/api/v1/payments', paymentRoutes);
+  app.use('/api/v1/reports', reportRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
