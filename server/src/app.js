@@ -9,6 +9,7 @@ const env = require('./config/env');
 const requestId = require('./middleware/requestId');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const { ok } = require('./utils/apiResponse');
+const authRoutes = require('./routes/authRoutes');
 
 function createApp() {
   const app = express();
@@ -55,6 +56,8 @@ function createApp() {
   app.get('/health', (req, res) => {
     return ok(res, { status: 'ok', timestamp: new Date().toISOString() }, 'Healthy');
   });
+
+  app.use('/api/v1/auth', authRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
