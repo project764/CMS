@@ -1,0 +1,75 @@
+const User = require('./User');
+const { Student, Teacher, Parent } = require('./Profiles');
+const {
+  Department,
+  Class,
+  Subject,
+  CourseAssignment,
+  TimetableEntry,
+  CollegeSettings,
+} = require('./Academic');
+const {
+  AttendanceSession,
+  Announcement,
+  Assignment,
+  Submission,
+  Grade,
+  TermResult,
+} = require('./Classroom');
+const { Message, Notification, AuditLog } = require('./Communication');
+const {
+  FeeCategory,
+  FeeStructure,
+  Concession,
+  FeeInvoice,
+  Payment,
+  Receipt,
+  Refund,
+  WebhookEvent,
+} = require('./Finance');
+const {
+  Book,
+  BookCopy,
+  BookLoan,
+  BookReservation,
+  LibrarySettings,
+  WishlistItem,
+  BookRequest,
+} = require('./Library');
+
+module.exports = {
+  User,
+  Student,
+  Teacher,
+  Parent,
+  Department,
+  Class,
+  Subject,
+  CourseAssignment,
+  TimetableEntry,
+  CollegeSettings,
+  AttendanceSession,
+  Announcement,
+  Assignment,
+  Submission,
+  Grade,
+  TermResult,
+  Message,
+  Notification,
+  AuditLog,
+  FeeCategory,
+  FeeStructure,
+  Concession,
+  FeeInvoice,
+  Payment,
+  Receipt,
+  Refund,
+  WebhookEvent,
+  Book,
+  BookCopy,
+  BookLoan,
+  BookReservation,
+  LibrarySettings,
+  WishlistItem,
+  BookRequest,
+};
