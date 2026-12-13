@@ -10,6 +10,8 @@ const requestId = require('./middleware/requestId');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const { ok } = require('./utils/apiResponse');
 const authRoutes = require('./routes/authRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+const timetableRoutes = require('./routes/timetableRoutes');
 
 function createApp() {
   const app = express();
@@ -58,6 +60,8 @@ function createApp() {
   });
 
   app.use('/api/v1/auth', authRoutes);
+  app.use('/api/v1/admin', adminRoutes);
+  app.use('/api/v1/timetable', timetableRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
