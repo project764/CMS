@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "dev:memory": "node -e \"process.env.USE_IN_MEMORY_DB='true'; process.env.AUTO_SEED_DEMO='true'; require('./src/server.js')\"",
+    "dev:memory": "node -e \"process.env.USE_IN_MEMORY_DB='true'; process.env.AUTO_SEED_DEMO='true'; require('./src/server.js').start().catch(e=>{console.error(e);process.exit(1);})\"",
     "seed": "node src/seed/runSeed.js",
     "test": "vitest run --globals --no-file-parallelism --testTimeout=30000 --hookTimeout=30000"
   },
