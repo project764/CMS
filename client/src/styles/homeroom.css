@@ -1,0 +1,168 @@
+:root,
+[data-bs-theme='light'] {
+  --hr-indigo: #4f46e5;
+  --hr-indigo-soft: #eef2ff;
+  --hr-indigo-hover: #4338ca;
+  --hr-coral: #f97360;
+  --hr-coral-soft: #fff1ef;
+  --hr-bg: #f8f7f4;
+  --hr-surface: #ffffff;
+  --hr-surface-subtle: #f1f0eb;
+  --hr-border: #e5e3dc;
+  --hr-text: #1e1b2e;
+  --hr-muted: #64617a;
+  --hr-sidebar-bg: #1e1b3a;
+  --hr-sidebar-text: #e2e0f5;
+}
+
+[data-bs-theme='dark'] {
+  --hr-indigo: #6366f1;
+  --hr-indigo-soft: rgba(99, 102, 241, 0.16);
+  --hr-indigo-hover: #818cf8;
+  --hr-coral: #fb8170;
+  --hr-coral-soft: rgba(249, 115, 96, 0.16);
+  --hr-bg: #111322;
+  --hr-surface: #1a1d2e;
+  --hr-surface-subtle: #23273d;
+  --hr-border: #2e334d;
+  --hr-text: #f3f4fa;
+  --hr-muted: #9da3c2;
+  --hr-sidebar-bg: #0c0e1a;
+  --hr-sidebar-text: #e2e4f3;
+}
+
+body {
+  font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--hr-bg);
+  color: var(--hr-text);
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6, .hr-heading {
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+}
+
+.hr-shell {
+  min-height: 100vh;
+  display: flex;
+}
+
+.hr-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  background: var(--hr-sidebar-bg);
+  color: var(--hr-sidebar-text);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0.9rem;
+}
+
+.hr-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.65rem;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.94rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.hr-nav-link:hover,
+.hr-nav-link.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.hr-nav-link.active {
+  border-left: 3px solid var(--hr-coral);
+}
+
+.hr-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hr-topbar {
+  background: var(--hr-surface);
+  border-bottom: 1px solid var(--hr-border);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.hr-card {
+  background: var(--hr-surface);
+  border: 1px solid var(--hr-border);
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(18, 16, 40, 0.04);
+}
+
+.btn-indigo {
+  background-color: var(--hr-indigo);
+  border-color: var(--hr-indigo);
+  color: #fff;
+}
+
+.btn-indigo:hover,
+.btn-indigo:focus {
+  background-color: var(--hr-indigo-hover);
+  border-color: var(--hr-indigo-hover);
+  color: #fff;
+}
+
+.btn-coral {
+  background-color: var(--hr-coral);
+  border-color: var(--hr-coral);
+  color: #fff;
+}
+
+.badge-indigo {
+  background-color: var(--hr-indigo-soft);
+  color: var(--hr-indigo);
+}
+
+.badge-coral {
+  background-color: var(--hr-coral-soft);
+  color: var(--hr-coral);
+}
+
+.hr-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 18, 36, 0.45);
+  z-index: 1050;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hr-drawer-panel {
+  width: min(520px, 100vw);
+  height: 100%;
+  background: var(--hr-surface);
+  color: var(--hr-text);
+  overflow-y: auto;
+  padding: 1.5rem;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18);
+}
+
+.hr-touch-toggle {
+  min-height: 44px;
+  min-width: 78px;
+}
+
+@media (max-width: 991.98px) {
+  .hr-sidebar.desktop-only {
+    display: none;
+  }
+}
