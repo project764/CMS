@@ -22,6 +22,7 @@ const parentRoutes = require('./routes/parentRoutes');
 const feeRoutes = require('./routes/feeRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const reportRoutes = require('./routes/reportRoutes');
+const libraryRoutes = require('./routes/libraryRoutes');
 
 function createApp() {
   const app = express();
@@ -85,6 +86,7 @@ function createApp() {
   app.use('/api/v1/fees', feeRoutes);
   app.use('/api/v1/payments', paymentRoutes);
   app.use('/api/v1/reports', reportRoutes);
+  app.use('/api/v1/library', libraryRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
