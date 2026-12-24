@@ -192,26 +192,49 @@ async function createSingleInvoice(req, res, next) {
   }
 }
 
+async function listFeeStudents(req, res, next) {
+  try {
+    const students = await Student.find()
+      .populate('user', 'name email isActive')
+      .populate('class', 'name course semester section')
+      .populate('department', 'name code')
+      .sort({ createdAt: -1, rollNo: 1 });
+    return ok(res, students);
+  } catch (err) {
+    return next(err);
+  }
+}
+
 async function adjustInvoice(req, res, next) {
   try {
     const inv = await FeeInvoice.findById(req.params.id);
     if (!inv) return next(new AppError(404, 'NOT_FOUND', 'Invoice not found'));
 
-    const { status, discount, fine, reason } = req.body;
+    const { status, subtotal, amount, discount, fine, dueDate, allowPartPayment, reason } = req.body;
     if (!reason || !reason.trim()) {
       return next(new AppError(400, 'VALIDATION_ERROR', 'Reason is required for invoice adjustments'));
     }
 
     const before = {
       status: inv.status,
+      subtotal: inv.subtotal,
       discount: inv.discount,
       fine: inv.fine,
       totalAmount: inv.totalAmount,
       balance: inv.balance,
+      dueDate: inv.dueDate,
+      allowPartPayment: inv.allowPartPayment,
     };
 
+    const nextSubtotal = subtotal !== undefined ? Number(subtotal) : amount !== undefined ? Number(amount) : undefined;
+    if (nextSubtotal !== undefined && Number.isFinite(nextSubtotal) && nextSubtotal >= 0) {
+      inv.subtotal = nextSubtotal;
+    }
     if (discount !== undefined) inv.discount = Number(discount);
     if (fine !== undefined) inv.fine = Number(fine);
+    if (dueDate) inv.dueDate = new Date(dueDate);
+    if (allowPartPayment !== undefined) inv.allowPartPayment = Boolean(allowPartPayment);
+
     inv.totalAmount = Math.max(0, inv.subtotal - inv.discount);
     inv.balance = Math.max(0, inv.totalAmount + inv.fine - inv.amountPaid);
 
@@ -220,6 +243,12 @@ async function adjustInvoice(req, res, next) {
       inv.balance = 0;
     } else if (inv.balance === 0) {
       inv.status = 'paid';
+    } else if (status && ['unpaid', 'partial', 'overdue'].includes(status)) {
+      inv.status = status;
+    } else if (inv.amountPaid > 0 && inv.balance > 0) {
+      inv.status = 'partial';
+    } else {
+      inv.status = 'unpaid';
     }
     inv.notes = `${inv.notes ? `${inv.notes} | ` : ''}${reason}`;
     await inv.save();
@@ -230,7 +259,15 @@ async function adjustInvoice(req, res, next) {
       entity: 'FeeInvoice',
       entityId: inv._id,
       before,
-      after: { status: inv.status, discount: inv.discount, fine: inv.fine, balance: inv.balance, reason },
+      after: {
+        status: inv.status,
+        subtotal: inv.subtotal,
+        discount: inv.discount,
+        fine: inv.fine,
+        totalAmount: inv.totalAmount,
+        balance: inv.balance,
+        reason,
+      },
       ip: req.ip,
     });
 
@@ -246,6 +283,7 @@ module.exports = {
   listStructures,
   createStructure,
   createConcession,
+  listFeeStudents,
   listInvoices,
   getInvoice,
   generateInvoicesBulk,

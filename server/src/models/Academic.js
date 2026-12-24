@@ -58,7 +58,7 @@ timetableEntrySchema.index({ class: 1, dayOfWeek: 1, period: 1 });
 
 const collegeSettingsSchema = new mongoose.Schema(
   {
-    collegeName: { type: String, default: 'Homeroom Institute of Technology' },
+    collegeName: { type: String, default: 'CampusOne Institute of Technology' },
     academicYear: { type: String, default: '2026-27' },
     currentTerm: { type: String, default: 'Fall 2026' },
     terms: { type: [String], default: ['Fall 2026', 'Spring 2027'] },

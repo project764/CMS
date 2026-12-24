@@ -3,7 +3,7 @@ const crypto = require('crypto');
 const request = require('supertest');
 const bcrypt = require('bcryptjs');
 const { createApp } = require('../src/app');
-const { User, Department, Class, Student, Parent, AuditLog, FeeInvoice } = require('../src/models');
+const { User, Department, Class, Student, Parent, AuditLog, FeeInvoice, Notification } = require('../src/models');
 
 describe('Fees, Online/Offline Payments, Webhooks, PDF Receipts & Reports', () => {
   const app = createApp();
@@ -213,5 +213,94 @@ describe('Fees, Online/Offline Payments, Webhooks, PDF Receipts & Reports', () =
       .set('Authorization', `Bearer ${f.tokens.accounts}`);
     expect(repRes.status).toBe(200);
     expect(repRes.text).toContain('CASH-88');
+  });
+
+  test('admin adding new student auto-creates fee invoice, notifies accounts, and accounts can edit fee record', async () => {
+    const hash = await bcrypt.hash('Password@123', 4);
+    const dept = await Department.create({ name: 'CS', code: 'CS' });
+    const cls = await Class.create({
+      name: 'CS-3A',
+      course: 'B.Tech CS',
+      semester: 3,
+      section: 'A',
+      academicYear: '2026-27',
+    });
+
+    const [adminUser, accUser] = await User.create([
+      { name: 'Admin', email: 'admin2@campusone.edu', passwordHash: hash, role: 'admin' },
+      { name: 'Accounts', email: 'acc2@campusone.edu', passwordHash: hash, role: 'accounts' },
+    ]);
+
+    const login = async (email) =>
+      (await request(app).post('/api/v1/auth/login').send({ email, password: 'Password@123' })).body.data
+        .accessToken;
+
+    const adminToken = await login('admin2@campusone.edu');
+    const accToken = await login('acc2@campusone.edu');
+
+    const catRes = await request(app)
+      .post('/api/v1/fees/categories')
+      .set('Authorization', `Bearer ${accToken}`)
+      .send({ name: 'Tuition Fee', code: 'TUITION' });
+    await request(app)
+      .post('/api/v1/fees/structures')
+      .set('Authorization', `Bearer ${accToken}`)
+      .send({
+        course: 'B.Tech CS',
+        semester: 3,
+        academicYear: '2026-27',
+        items: [{ category: catRes.body.data._id, title: 'Sem 3 Tuition', amount: 40000 }],
+        dueDate: new Date(Date.now() + 14 * 86400000).toISOString(),
+        allowPartPayment: true,
+      });
+
+    // Admin creates a new student
+    const createStudent = await request(app)
+      .post('/api/v1/admin/users')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        name: 'Neha Verma',
+        email: 'neha@campusone.edu',
+        role: 'student',
+        rollNo: 'CS24099',
+        classId: String(cls._id),
+        department: String(dept._id),
+        semester: 3,
+        admissionYear: 2024,
+      });
+    expect(createStudent.status).toBe(201);
+    const newStudentId = createStudent.body.data.profile._id;
+
+    // Accounts receives notification + sees student in /fees/students + invoice auto-generated
+    const notifs = await Notification.find({ user: accUser._id, type: 'student_enrolled' });
+    expect(notifs.length).toBe(1);
+
+    const studentsRes = await request(app)
+      .get('/api/v1/fees/students')
+      .set('Authorization', `Bearer ${accToken}`);
+    expect(studentsRes.status).toBe(200);
+    expect(studentsRes.body.data.some((s) => String(s._id) === String(newStudentId))).toBe(true);
+
+    const invRes = await request(app)
+      .get(`/api/v1/fees/invoices?student=${newStudentId}`)
+      .set('Authorization', `Bearer ${accToken}`);
+    expect(invRes.status).toBe(200);
+    expect(invRes.body.data.length).toBe(1);
+    const invId = invRes.body.data[0]._id;
+    expect(invRes.body.data[0].totalAmount).toBe(40000);
+
+    // Accounts edits fee record (updates subtotal, discount, fine, and reason)
+    const editRes = await request(app)
+      .patch(`/api/v1/fees/invoices/${invId}`)
+      .set('Authorization', `Bearer ${accToken}`)
+      .send({
+        subtotal: 42000,
+        discount: 2000,
+        fine: 500,
+        reason: 'Updated lab fee + scholarship discount',
+      });
+    expect(editRes.status).toBe(200);
+    expect(editRes.body.data.totalAmount).toBe(40000);
+    expect(editRes.body.data.balance).toBe(40500);
   });
 });

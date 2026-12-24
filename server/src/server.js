@@ -13,7 +13,7 @@ async function start() {
 
   const app = createApp();
   const server = app.listen(env.port, () => {
-    logger.info({ port: env.port }, 'Homeroom CMS server listening');
+    logger.info({ port: env.port }, 'CampusOne CMS server listening');
   });
 
   const shutdown = async () => {

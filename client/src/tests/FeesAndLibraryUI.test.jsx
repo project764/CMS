@@ -89,6 +89,6 @@ describe('Fees & Library UI', () => {
     await waitFor(() => expect(screen.getByText('INV-2026-1002')).toBeInTheDocument());
     await userEvent.click(screen.getByRole('button', { name: /Pay Online/i }));
 
-    await waitFor(() => expect(screen.getByText(/Homeroom Gateway Checkout/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/CampusOne Gateway Checkout/i)).toBeInTheDocument());
   });
 });

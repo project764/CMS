@@ -4,12 +4,12 @@ import { useAuth } from '../../context/AuthContext';
 import { ErrorAlert } from '../../components/CommonUI';
 
 const DEMO_ACCOUNTS = [
-  { label: 'Student', email: 'student@homeroom.edu', sub: 'Aarav Sharma (CS-3A)', icon: 'bi-mortarboard' },
-  { label: 'Teacher', email: 'teacher@homeroom.edu', sub: 'Prof. Kulkarni', icon: 'bi-easel' },
-  { label: 'Parent', email: 'parent@homeroom.edu', sub: 'Vikram Sharma (2 kids)', icon: 'bi-people' },
-  { label: 'Librarian', email: 'librarian@homeroom.edu', sub: 'Kavita Joshi', icon: 'bi-book' },
-  { label: 'Accounts', email: 'accounts@homeroom.edu', sub: 'Suresh Menon', icon: 'bi-cash-stack' },
-  { label: 'Admin', email: 'admin@homeroom.edu', sub: 'Dr. Meera Nair', icon: 'bi-shield-check' },
+  { label: 'Student', email: 'student@campusone.edu', sub: 'Aarav Sharma (CS-3A)', icon: 'bi-mortarboard' },
+  { label: 'Teacher', email: 'teacher@campusone.edu', sub: 'Prof. Kulkarni', icon: 'bi-easel' },
+  { label: 'Parent', email: 'parent@campusone.edu', sub: 'Vikram Sharma (2 kids)', icon: 'bi-people' },
+  { label: 'Librarian', email: 'librarian@campusone.edu', sub: 'Kavita Joshi', icon: 'bi-book' },
+  { label: 'Accounts', email: 'accounts@campusone.edu', sub: 'Suresh Menon', icon: 'bi-cash-stack' },
+  { label: 'Admin', email: 'admin@campusone.edu', sub: 'Dr. Meera Nair', icon: 'bi-shield-check' },
 ];
 
 const HOME_BY_ROLE = {
@@ -61,10 +61,10 @@ export default function LoginPage() {
                 className="rounded-3 d-flex align-items-center justify-content-center fw-bold text-white"
                 style={{ width: 42, height: 42, background: 'linear-gradient(135deg, #4F46E5, #F97360)' }}
               >
-                H
+                C
               </div>
               <div>
-                <h4 className="mb-0">Homeroom CMS</h4>
+                <h4 className="mb-0">CampusOne CMS</h4>
                 <small className="text-muted">College Management Portal</small>
               </div>
             </div>
@@ -81,7 +81,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  placeholder="name@homeroom.edu"
+                  placeholder="name@campusone.edu"
                 />
               </div>
               <div className="mb-3">

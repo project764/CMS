@@ -1,8 +1,8 @@
 {
-  "name": "homeroom-cms",
+  "name": "campusone-cms",
   "version": "1.2.0",
   "private": true,
-  "description": "Homeroom College Management System (MERN)",
+  "description": "CampusOne College Management System (MERN)",
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix client install",
     "dev:server": "npm --prefix server run dev",
@@ -12,6 +12,24 @@
     "test:server": "npm --prefix server test",
     "test:client": "npm --prefix client test",
     "test": "npm --prefix server test && npm --prefix client test",
-    "build": "npm --prefix client run build"
+    "build": "npm --prefix client run build",
+    "lint": "npm run lint:server && npm run lint:client",
+    "lint:server": "npm --prefix server run lint",
+    "lint:client": "npm --prefix client run lint",
+    "format": "npm run format:server && npm run format:client",
+    "format:server": "npm --prefix server run format",
+    "format:client": "npm --prefix client run format",
+    "format:check": "npm run format:check:server && npm run format:check:client",
+    "format:check:server": "npm --prefix server run format:check",
+    "format:check:client": "npm --prefix client run format:check",
+    "check": "npm run check:format && npm run check:type",
+    "lint:fix": "eslint . --fix && eslint client --fix && eslint server --fix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "prettier": "^3.10.3"
   }
 }

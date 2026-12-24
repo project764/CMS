@@ -27,14 +27,14 @@ describe('Mongoose Models & Indexes', () => {
 
     const u1 = await User.create({
       name: 'Alice',
-      email: 'alice@homeroom.edu',
+      email: 'alice@campusone.edu',
       passwordHash: 'hash',
       role: 'student',
     });
     await expect(
       User.create({
         name: 'Alice 2',
-        email: 'alice@homeroom.edu',
+        email: 'alice@campusone.edu',
         passwordHash: 'hash',
         role: 'student',
       })
@@ -66,7 +66,7 @@ describe('Mongoose Models & Indexes', () => {
 
     const tUser = await User.create({
       name: 'Prof Bob',
-      email: 'bob@homeroom.edu',
+      email: 'bob@campusone.edu',
       passwordHash: 'hash',
       role: 'teacher',
     });

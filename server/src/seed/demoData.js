@@ -44,7 +44,7 @@ function daysFromNow(n) {
 
 async function seedDemoData({ reset = false } = {}) {
   if (!reset) {
-    const existingAdmin = await User.findOne({ email: 'admin@homeroom.edu' });
+    const existingAdmin = await User.findOne({ email: 'admin@campusone.edu' });
     if (existingAdmin) {
       return { skipped: true };
     }
@@ -84,7 +84,7 @@ async function seedDemoData({ reset = false } = {}) {
   }
 
   await CollegeSettings.create({
-    collegeName: 'Homeroom Institute of Technology',
+    collegeName: 'CampusOne Institute of Technology',
     academicYear: '2026-27',
     currentTerm: 'Fall 2026',
     terms: ['Spring 2026', 'Fall 2026'],
@@ -98,15 +98,15 @@ async function seedDemoData({ reset = false } = {}) {
 
   const [adminUser, teacher1User, teacher2User, s1User, s2User, s3User, parentUser, libUser, accUser] =
     await User.create([
-      { name: 'Dr. Meera Nair', email: 'admin@homeroom.edu', passwordHash: hash, role: 'admin', phone: '+91 98200 10001' },
-      { name: 'Prof. Rajesh Kulkarni', email: 'teacher@homeroom.edu', passwordHash: hash, role: 'teacher', phone: '+91 98200 10002' },
-      { name: 'Prof. Ananya Rao', email: 'teacher2@homeroom.edu', passwordHash: hash, role: 'teacher', phone: '+91 98200 10003' },
-      { name: 'Aarav Sharma', email: 'student@homeroom.edu', passwordHash: hash, role: 'student', phone: '+91 98200 10004' },
-      { name: 'Diya Patel', email: 'student2@homeroom.edu', passwordHash: hash, role: 'student', phone: '+91 98200 10005' },
-      { name: 'Rohan Verma', email: 'student3@homeroom.edu', passwordHash: hash, role: 'student', phone: '+91 98200 10006' },
-      { name: 'Vikram Sharma', email: 'parent@homeroom.edu', passwordHash: hash, role: 'parent', phone: '+91 98200 10007' },
-      { name: 'Kavita Joshi', email: 'librarian@homeroom.edu', passwordHash: hash, role: 'librarian', phone: '+91 98200 10008' },
-      { name: 'Suresh Menon', email: 'accounts@homeroom.edu', passwordHash: hash, role: 'accounts', phone: '+91 98200 10009' },
+      { name: 'Dr. Meera Nair', email: 'admin@campusone.edu', passwordHash: hash, role: 'admin', phone: '+91 98200 10001' },
+      { name: 'Prof. Rajesh Kulkarni', email: 'teacher@campusone.edu', passwordHash: hash, role: 'teacher', phone: '+91 98200 10002' },
+      { name: 'Prof. Ananya Rao', email: 'teacher2@campusone.edu', passwordHash: hash, role: 'teacher', phone: '+91 98200 10003' },
+      { name: 'Aarav Sharma', email: 'student@campusone.edu', passwordHash: hash, role: 'student', phone: '+91 98200 10004' },
+      { name: 'Diya Patel', email: 'student2@campusone.edu', passwordHash: hash, role: 'student', phone: '+91 98200 10005' },
+      { name: 'Rohan Verma', email: 'student3@campusone.edu', passwordHash: hash, role: 'student', phone: '+91 98200 10006' },
+      { name: 'Vikram Sharma', email: 'parent@campusone.edu', passwordHash: hash, role: 'parent', phone: '+91 98200 10007' },
+      { name: 'Kavita Joshi', email: 'librarian@campusone.edu', passwordHash: hash, role: 'librarian', phone: '+91 98200 10008' },
+      { name: 'Suresh Menon', email: 'accounts@campusone.edu', passwordHash: hash, role: 'accounts', phone: '+91 98200 10009' },
     ]);
 
   const [csDept, ecDept] = await Department.create([
@@ -446,7 +446,7 @@ async function seedDemoData({ reset = false } = {}) {
     { title: 'Database System Concepts', authors: ['Abraham Silberschatz', 'Henry F. Korth'], isbn13: '9780078022159', category: 'Computer Science', department: 'Computer Science', publisher: 'McGraw Hill', edition: '7th', year: 2020, tags: ['sql', 'dbms'], recommendedFor: [subDb._id], borrowCount: 31, copies: ['available', 'available'] },
     { title: 'Computer Networking: A Top-Down Approach', authors: ['James F. Kurose', 'Keith W. Ross'], isbn13: '9780136681557', category: 'Computer Science', department: 'Computer Science', publisher: 'Pearson', edition: '8th', year: 2021, tags: ['networks', 'tcp'], recommendedFor: [subCn._id], borrowCount: 27, copies: ['available', 'issued'] },
     { title: 'Clean Code', authors: ['Robert C. Martin'], isbn13: '9780132350884', category: 'Software Engineering', department: 'Computer Science', publisher: 'Prentice Hall', edition: '1st', year: 2008, tags: ['architecture', 'refactoring'], borrowCount: 49, copies: ['available', 'available'] },
-    { title: 'Designing Data-Intensive Applications', authors: ['Martin Kleppmann'], isbn13: '9781449373320', category: 'Software Engineering', department: 'Computer Science', publisher: "O'Reilly", edition: '1st', year: 2017, tags: ['distributed', 'storage'], borrowCount: 36, copies: ['available', 'issued'] },
+    { title: 'Designing Data-Intensive Applications', authors: ['Martin Kleppmann'], isbn13: '9781449373320', category: 'Software Engineering', department: 'Computer Science', publisher: 'O\'Reilly', edition: '1st', year: 2017, tags: ['distributed', 'storage'], borrowCount: 36, copies: ['available', 'issued'] },
     { title: 'Digital Design', authors: ['M. Morris Mano'], isbn13: '9780134549897', category: 'Electronics', department: 'Electronics & Comm.', publisher: 'Pearson', edition: '6th', year: 2018, tags: ['logic', 'verilog'], recommendedFor: [subDl._id], borrowCount: 19, copies: ['available', 'available'] },
     { title: 'Discrete Mathematics and Its Applications', authors: ['Kenneth H. Rosen'], isbn13: '9781259676512', category: 'Mathematics', department: 'General', publisher: 'McGraw Hill', edition: '8th', year: 2019, tags: ['math', 'graphs'], borrowCount: 24, copies: ['available'] },
     { title: 'IEEE Handbook of Computing Reference', authors: ['IEEE Press'], isbn13: '9780470000001', category: 'Reference', department: 'Computer Science', publisher: 'IEEE', edition: '2024', year: 2024, isReferenceOnly: true, borrowCount: 0, copies: ['reference'] },

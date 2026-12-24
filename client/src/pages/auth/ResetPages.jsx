@@ -41,7 +41,7 @@ export function ForgotPasswordPage() {
             <input
               type="email"
               className="form-control mb-3"
-              placeholder="you@homeroom.edu"
+              placeholder="you@campusone.edu"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

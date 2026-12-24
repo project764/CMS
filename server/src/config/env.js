@@ -28,7 +28,7 @@ const env = {
   smtpPort: Number(process.env.SMTP_PORT || 587),
   smtpUser: process.env.SMTP_USER || '',
   smtpPass: process.env.SMTP_PASS || '',
-  smtpFrom: process.env.SMTP_FROM || 'noreply@homeroom.edu',
+  smtpFrom: process.env.SMTP_FROM || 'noreply@campusone.edu',
   libraryDefaults: {
     loanDays: Number(process.env.LIBRARY_LOAN_DAYS || 14),
     maxBooksPerStudent: Number(process.env.LIBRARY_MAX_BOOKS || 3),

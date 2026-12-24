@@ -14,6 +14,7 @@ router.post('/structures', requireRole('accounts', 'admin'), ctrl.createStructur
 
 router.post('/concessions', requireRole('accounts', 'admin'), ctrl.createConcession);
 
+router.get('/students', requireRole('accounts', 'admin'), ctrl.listFeeStudents);
 router.get('/invoices', requireRole('student', 'parent', 'accounts', 'admin'), ctrl.listInvoices);
 router.get('/invoices/:id', requireRole('student', 'parent', 'accounts', 'admin'), ctrl.getInvoice);
 router.post('/invoices/generate', requireRole('accounts', 'admin'), ctrl.generateInvoicesBulk);

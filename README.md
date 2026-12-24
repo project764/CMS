@@ -1,4 +1,4 @@
-# Homeroom — College Management System (CMS)
+# CampusOne — College Management System (CMS)
 
 Full-stack MERN College Management System built from `PRD_College_Management_System.md` with Bootstrap 5.3 (indigo/coral light & dark themes), role-based dashboards for **Admin, Teacher, Student, Parent, Librarian, and Accounts/Finance Officer**, online/offline fee payments with PDF receipts, and real-time library catalog & circulation.
 
@@ -39,12 +39,12 @@ npm run dev:client
 
 | Role | Email | Highlights |
 |---|---|---|
-| **Student** | `student@homeroom.edu` | Aarav Sharma (`CS24001`, CS-3A) — timetable, attendance, assignments, report card, fees, library |
-| **Teacher** | `teacher@homeroom.edu` | Prof. Rajesh Kulkarni — take attendance, announcements, grade assignments & exams |
-| **Parent** | `parent@homeroom.edu` | Vikram Sharma — linked to **2 children** (Aarav & Rohan) for child switcher + online fee checkout |
-| **Librarian** | `librarian@homeroom.edu` | Kavita Joshi — barcode issue/return desk, catalog + CSV import, overdue reports |
-| **Accounts** | `accounts@homeroom.edu` | Suresh Menon — fee structures, offline receipts, refunds, collection & reconciliation reports |
-| **Admin** | `admin@homeroom.edu` | Dr. Meera Nair — user CRUD, CSV import, parent linking, audit logs |
+| **Student** | `student@campusone.edu` | Aarav Sharma (`CS24001`, CS-3A) — timetable, attendance, assignments, report card, fees, library |
+| **Teacher** | `teacher@campusone.edu` | Prof. Rajesh Kulkarni — take attendance, announcements, grade assignments & exams |
+| **Parent** | `parent@campusone.edu` | Vikram Sharma — linked to **2 children** (Aarav & Rohan) for child switcher + online fee checkout |
+| **Librarian** | `librarian@campusone.edu` | Kavita Joshi — barcode issue/return desk, catalog + CSV import, overdue reports |
+| **Accounts** | `accounts@campusone.edu` | Suresh Menon — fee structures, offline receipts, refunds, collection & reconciliation reports |
+| **Admin** | `admin@campusone.edu` | Dr. Meera Nair — user CRUD, CSV import, parent linking, audit logs |
 
 The login screen also includes **1-click quick sign-in buttons** for all 6 roles.
 
@@ -62,3 +62,4 @@ npm --prefix client test
 # Production client bundle
 npm --prefix client run build
 ```
+.
