@@ -3,7 +3,6 @@ const {
   BookCopy,
   BookLoan,
   BookReservation,
-  LibrarySettings,
   WishlistItem,
   BookRequest,
   Student,

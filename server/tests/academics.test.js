@@ -37,7 +37,7 @@ describe('Attendance, Announcements, Assignments, Grades & Report Cards', () => 
       credits: 4,
     });
 
-    const [adminUser, teacherUser, studentUser, parentUser, unlinkedParentUser] = await User.create([
+    const [, teacherUser, studentUser, parentUser, unlinkedParentUser] = await User.create([
       { name: 'Admin', email: 'admin@h.edu', passwordHash: hash, role: 'admin' },
       { name: 'Teacher', email: 'teacher@h.edu', passwordHash: hash, role: 'teacher' },
       { name: 'Student', email: 'student@h.edu', passwordHash: hash, role: 'student' },

@@ -218,7 +218,7 @@ async function seedDemoData({ reset = false } = {}) {
   ]);
 
   // Assignments + Submissions
-  const [a1, a2, a3] = await Assignment.create([
+  const [, a2, a3] = await Assignment.create([
     {
       title: 'Binary Search Tree Balancing Lab',
       description: 'Implement AVL rotations and compare insertion latency against unbalanced BSTs.',
@@ -295,7 +295,7 @@ async function seedDemoData({ reset = false } = {}) {
   });
 
   // Fees & Payments
-  const [catTuition, catExam, catLib, catLab] = await FeeCategory.create([
+  const [catTuition, catExam, , catLab] = await FeeCategory.create([
     { name: 'Tuition Fee', code: 'TUITION', description: 'Semester tuition fee' },
     { name: 'Exam Fee', code: 'EXAM', description: 'University examination fee' },
     { name: 'Library Fee and Fines', code: 'LIBRARY', description: 'Library membership and overdue fines' },
@@ -324,7 +324,7 @@ async function seedDemoData({ reset = false } = {}) {
     approvedBy: accUser._id,
   });
 
-  const [invPaid, invDue, invOverdue] = await FeeInvoice.create([
+  const [invPaid, invDue] = await FeeInvoice.create([
     {
       invoiceNo: 'INV-2026-1001',
       student: s1._id,

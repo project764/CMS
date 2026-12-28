@@ -1,4 +1,4 @@
-const { Message, Notification, User, CourseAssignment, Student, Parent, Teacher } = require('../models');
+const { Message, Notification, User, CourseAssignment, Student, Parent } = require('../models');
 const { AppError, ok } = require('../utils/apiResponse');
 const { notifyUser } = require('../services/notificationService');
 

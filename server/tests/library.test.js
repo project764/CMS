@@ -18,7 +18,7 @@ describe('Library Catalog, Real-Time Availability, Circulation, Reservations & F
       academicYear: '2026-27',
     });
 
-    const [libUser, s1User, s2User] = await User.create([
+    const [, s1User, s2User] = await User.create([
       { name: 'Kavita Joshi', email: 'lib@h.edu', passwordHash: hash, role: 'librarian' },
       { name: 'Aarav', email: 's1@h.edu', passwordHash: hash, role: 'student' },
       { name: 'Diya', email: 's2@h.edu', passwordHash: hash, role: 'student' },

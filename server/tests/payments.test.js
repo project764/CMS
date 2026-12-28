@@ -19,7 +19,7 @@ describe('Fees, Online/Offline Payments, Webhooks, PDF Receipts & Reports', () =
       academicYear: '2026-27',
     });
 
-    const [accountsUser, teacherUser, studentUser, parentUser] = await User.create([
+    const [accountsUser, , studentUser, parentUser] = await User.create([
       { name: 'Accounts', email: 'acc@h.edu', passwordHash: hash, role: 'accounts' },
       { name: 'Teacher', email: 't@h.edu', passwordHash: hash, role: 'teacher' },
       { name: 'Student', email: 's@h.edu', passwordHash: hash, role: 'student' },
@@ -226,7 +226,7 @@ describe('Fees, Online/Offline Payments, Webhooks, PDF Receipts & Reports', () =
       academicYear: '2026-27',
     });
 
-    const [adminUser, accUser] = await User.create([
+    const [, accUser] = await User.create([
       { name: 'Admin', email: 'admin2@campusone.edu', passwordHash: hash, role: 'admin' },
       { name: 'Accounts', email: 'acc2@campusone.edu', passwordHash: hash, role: 'accounts' },
     ]);
