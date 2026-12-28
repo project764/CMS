@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.example
+logs/
+coverage/
+.history/
+package-lock.json

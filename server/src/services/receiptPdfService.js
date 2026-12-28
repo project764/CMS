@@ -9,7 +9,7 @@ function generateReceiptBuffer({ receipt, payment, student, invoices }) {
     doc.on('end', () => resolve(Buffer.concat(chunks)));
     doc.on('error', reject);
 
-    doc.fontSize(20).fillColor('#4F46E5').text('Homeroom Institute of Technology', { align: 'center' });
+    doc.fontSize(20).fillColor('#4F46E5').text('CampusOne Institute of Technology', { align: 'center' });
     doc.fontSize(11).fillColor('#555555').text('Official Fee Payment Receipt', { align: 'center' });
     doc.moveDown(1.2);
 

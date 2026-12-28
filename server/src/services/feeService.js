@@ -1,5 +1,5 @@
 const env = require('../config/env');
-const { FeeCategory, FeeInvoice, Concession, Student } = require('../models');
+const { FeeCategory, FeeStructure, FeeInvoice, Concession, Student } = require('../models');
 
 async function generateInvoiceNo() {
   const count = await FeeInvoice.countDocuments();
@@ -118,10 +118,45 @@ async function bulkGenerateForClass({ structure, classId, createdBy }) {
   return generated;
 }
 
+async function ensureInitialInvoiceForStudent({ student, classDoc, actorId }) {
+  let structure = null;
+  if (classDoc?.course) {
+    structure = await FeeStructure.findOne({
+      course: classDoc.course,
+      semester: student.semester,
+    }).sort({ createdAt: -1 });
+  }
+  if (!structure) {
+    structure = await FeeStructure.findOne({ semester: student.semester }).sort({ createdAt: -1 });
+  }
+  if (!structure) return null;
+
+  const concessions = await Concession.find({ student: student._id });
+  const calc = computeItemsWithConcessions(structure.items, concessions);
+  const invoiceNo = await generateInvoiceNo();
+  return FeeInvoice.create({
+    invoiceNo,
+    student: student._id,
+    academicYear: structure.academicYear,
+    items: calc.items,
+    subtotal: calc.subtotal,
+    discount: calc.discount,
+    fine: 0,
+    totalAmount: calc.totalAmount,
+    amountPaid: 0,
+    balance: calc.totalAmount,
+    dueDate: structure.dueDate,
+    status: calc.totalAmount === 0 ? 'paid' : 'unpaid',
+    allowPartPayment: structure.allowPartPayment,
+    createdBy: actorId,
+  });
+}
+
 module.exports = {
   generateInvoiceNo,
   computeItemsWithConcessions,
   createOneOffInvoice,
   createLibraryFineInvoice,
   bulkGenerateForClass,
+  ensureInitialInvoiceForStudent,
 };

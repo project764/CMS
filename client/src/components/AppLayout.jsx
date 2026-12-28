@@ -102,10 +102,10 @@ export default function AppLayout({ children }) {
           className="rounded-3 d-flex align-items-center justify-content-center fw-bold text-white"
           style={{ width: 38, height: 38, background: 'linear-gradient(135deg, #4F46E5, #F97360)' }}
         >
-          H
+          C
         </div>
         <div>
-          <div className="fw-bold text-white lh-1">Homeroom</div>
+          <div className="fw-bold text-white lh-1">CampusOne</div>
           <small className="text-white-50 text-capitalize">{user?.role} Portal</small>
         </div>
       </div>
@@ -156,7 +156,7 @@ export default function AppLayout({ children }) {
             >
               <i className="bi bi-list fs-5" />
             </button>
-            <span className="fw-semibold d-none d-sm-inline">Homeroom Institute of Technology</span>
+            <span className="fw-semibold d-none d-sm-inline">CampusOne Institute of Technology</span>
           </div>
 
           <div className="d-flex align-items-center gap-2 position-relative">

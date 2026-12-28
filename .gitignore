@@ -11,3 +11,4 @@ client/.env
 .superpowers/
 coverage/
 .jest-cache/
+.env.examples

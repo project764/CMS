@@ -28,7 +28,7 @@ export default function CheckoutModal({ orderData, onClose, onCompleted }) {
       <div className="modal-dialog modal-dialog-centered">
         <div className="modal-content">
           <div className="modal-header">
-            <h5 className="modal-title">Homeroom Gateway Checkout</h5>
+            <h5 className="modal-title">CampusOne Gateway Checkout</h5>
             <button type="button" className="btn-close" aria-label="Close" onClick={onClose} />
           </div>
           <div className="modal-body">

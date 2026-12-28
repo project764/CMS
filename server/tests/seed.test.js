@@ -10,7 +10,7 @@ describe('Demo Seed Data', () => {
     const roles = await User.distinct('role');
     expect(roles.sort()).toEqual(['accounts', 'admin', 'librarian', 'parent', 'student', 'teacher']);
 
-    const parentUser = await User.findOne({ email: 'parent@homeroom.edu' });
+    const parentUser = await User.findOne({ email: 'parent@campusone.edu' });
     const parentProfile = await Parent.findOne({ user: parentUser._id });
     expect(parentProfile.children.length).toBe(2);
 

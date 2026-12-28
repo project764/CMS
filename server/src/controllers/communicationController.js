@@ -1,4 +1,4 @@
-const { Message, Notification, User, CourseAssignment, Student, Parent, Teacher } = require('../models');
+const { Message, Notification, User, CourseAssignment, Student, Parent } = require('../models');
 const { AppError, ok } = require('../utils/apiResponse');
 const { notifyUser } = require('../services/notificationService');
 
@@ -38,9 +38,9 @@ async function listMessageContacts(req, res, next) {
       const student = await Student.findOne({ user: req.user._id });
       const assigns = student
         ? await CourseAssignment.find({ class: student.class }).populate({
-            path: 'teacher',
-            populate: { path: 'user', select: 'name email role' },
-          })
+          path: 'teacher',
+          populate: { path: 'user', select: 'name email role' },
+        })
         : [];
       const seen = new Set();
       users = assigns

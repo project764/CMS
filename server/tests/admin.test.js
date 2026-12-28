@@ -7,7 +7,7 @@ const { User, Student, Parent } = require('../src/models');
 describe('Admin Setup, CSV Import, Parent Linking & Timetable', () => {
   const app = createApp();
 
-  async function loginAs(role = 'admin', email = `${role}@homeroom.edu`) {
+  async function loginAs(role = 'admin', email = `${role}@campusone.edu`) {
     const passwordHash = await bcrypt.hash('Password@123', 4);
     await User.create({ name: `Test ${role}`, email, passwordHash, role, isActive: true });
     const res = await request(app).post('/api/v1/auth/login').send({ email, password: 'Password@123' });
@@ -57,7 +57,7 @@ describe('Admin Setup, CSV Import, Parent Linking & Timetable', () => {
       .set('Authorization', `Bearer ${adminToken}`)
       .send({
         name: 'Prof. Kulkarni',
-        email: 'kulkarni@homeroom.edu',
+        email: 'kulkarni@campusone.edu',
         role: 'teacher',
         employeeId: 'EMP100',
         department: deptId,
@@ -71,7 +71,7 @@ describe('Admin Setup, CSV Import, Parent Linking & Timetable', () => {
       .set('Authorization', `Bearer ${adminToken}`)
       .send({
         name: 'Aarav Sharma',
-        email: 'aarav@homeroom.edu',
+        email: 'aarav@campusone.edu',
         role: 'student',
         rollNo: 'CS24001',
         classId,
@@ -87,7 +87,7 @@ describe('Admin Setup, CSV Import, Parent Linking & Timetable', () => {
       .set('Authorization', `Bearer ${adminToken}`)
       .send({
         name: 'Vikram Sharma',
-        email: 'vikram@homeroom.edu',
+        email: 'vikram@campusone.edu',
         role: 'parent',
         relation: 'Father',
       });
@@ -151,7 +151,7 @@ describe('Admin Setup, CSV Import, Parent Linking & Timetable', () => {
 
     const csv = [
       'name,email,role,rollNo,classId,department,semester,admissionYear',
-      `Diya Patel,diya@homeroom.edu,student,CS24002,${classId},${deptId},3,2024`,
+      `Diya Patel,diya@campusone.edu,student,CS24002,${classId},${deptId},3,2024`,
     ].join('\n');
 
     const importRes = await request(app)

@@ -11,7 +11,7 @@ describe('Auth, Lockout, Reset, and RBAC', () => {
     const passwordHash = await bcrypt.hash('Password@123', 4);
     return User.create({
       name: 'Test User',
-      email: 'test@homeroom.edu',
+      email: 'test@campusone.edu',
       passwordHash,
       role: 'student',
       isActive: true,
@@ -40,7 +40,7 @@ describe('Auth, Lockout, Reset, and RBAC', () => {
 
     const loginRes = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'test@homeroom.edu', password: 'Password@123' });
+      .send({ email: 'test@campusone.edu', password: 'Password@123' });
 
     expect(loginRes.status).toBe(200);
     expect(loginRes.body.success).toBe(true);
@@ -78,19 +78,19 @@ describe('Auth, Lockout, Reset, and RBAC', () => {
     for (let i = 0; i < 4; i += 1) {
       const res = await request(app)
         .post('/api/v1/auth/login')
-        .send({ email: 'test@homeroom.edu', password: 'WrongPassword' });
+        .send({ email: 'test@campusone.edu', password: 'WrongPassword' });
       expect(res.status).toBe(401);
     }
 
     const fifth = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'test@homeroom.edu', password: 'WrongPassword' });
+      .send({ email: 'test@campusone.edu', password: 'WrongPassword' });
     expect(fifth.status).toBe(423);
     expect(fifth.body.error.code).toBe('ACCOUNT_LOCKED');
 
     const validWhileLocked = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'test@homeroom.edu', password: 'Password@123' });
+      .send({ email: 'test@campusone.edu', password: 'Password@123' });
     expect(validWhileLocked.status).toBe(423);
   });
 
@@ -99,7 +99,7 @@ describe('Auth, Lockout, Reset, and RBAC', () => {
 
     const loginRes = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'test@homeroom.edu', password: 'Password@123' });
+      .send({ email: 'test@campusone.edu', password: 'Password@123' });
     expect(loginRes.body.data.user.mustChangePassword).toBe(true);
 
     const changeRes = await request(app)
@@ -111,7 +111,7 @@ describe('Auth, Lockout, Reset, and RBAC', () => {
 
     const forgotRes = await request(app)
       .post('/api/v1/auth/forgot-password')
-      .send({ email: 'test@homeroom.edu' });
+      .send({ email: 'test@campusone.edu' });
     expect(forgotRes.status).toBe(200);
     const resetToken = forgotRes.body.data.devResetToken;
     expect(resetToken).toBeTruthy();
@@ -123,7 +123,7 @@ describe('Auth, Lockout, Reset, and RBAC', () => {
 
     const loginAfterReset = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'test@homeroom.edu', password: 'ResetPassword@789' });
+      .send({ email: 'test@campusone.edu', password: 'ResetPassword@789' });
     expect(loginAfterReset.status).toBe(200);
   });
 });

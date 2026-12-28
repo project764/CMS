@@ -17,8 +17,10 @@ const {
 const { AppError, ok } = require('../utils/apiResponse');
 const { parseCsvText } = require('../utils/csv');
 const { recordAudit } = require('../utils/auditLog');
+const { ensureInitialInvoiceForStudent } = require('../services/feeService');
+const { notifyUsers } = require('../services/notificationService');
 
-async function createUserWithProfile(payload) {
+async function createUserWithProfile(payload, actorId = null) {
   const passwordHash = await bcrypt.hash(payload.password || 'Welcome@123', env.bcryptRounds);
   const user = await User.create({
     name: payload.name,
@@ -41,7 +43,30 @@ async function createUserWithProfile(payload) {
       admissionYear: Number(payload.admissionYear || new Date().getFullYear()),
       address: payload.address || '',
     });
-    await Class.findByIdAndUpdate(payload.classId, { $addToSet: { students: profile._id } });
+    const classDoc = await Class.findByIdAndUpdate(
+      payload.classId,
+      { $addToSet: { students: profile._id } },
+      { new: true }
+    );
+
+    const initialInvoice = await ensureInitialInvoiceForStudent({
+      student: profile,
+      classDoc,
+      actorId,
+    });
+
+    const accountsUsers = await User.find({ role: 'accounts', isActive: true }).select('_id');
+    if (accountsUsers.length > 0) {
+      await notifyUsers(
+        accountsUsers.map((u) => u._id),
+        {
+          type: 'student_enrolled',
+          title: 'New Student Enrolled',
+          body: `${user.name} (${profile.rollNo}) added to ${classDoc?.name || 'class'}.${initialInvoice ? ` Invoice ${initialInvoice.invoiceNo} (INR ${initialInvoice.totalAmount.toLocaleString('en-IN')}) created.` : ' Ready for fee setup.'}`,
+          link: '/accounts',
+        }
+      );
+    }
   } else if (payload.role === 'teacher') {
     profile = await Teacher.create({
       user: user._id,
@@ -84,7 +109,7 @@ async function listUsers(req, res, next) {
 
 async function createUser(req, res, next) {
   try {
-    const result = await createUserWithProfile(req.body);
+    const result = await createUserWithProfile(req.body, req.user._id);
     await recordAudit({
       actor: req.user._id,
       action: 'USER_CREATED',
@@ -134,10 +159,13 @@ async function importUsersCsv(req, res, next) {
     for (let idx = 0; idx < rows.length; idx += 1) {
       const row = rows[idx];
       try {
-        const resItem = await createUserWithProfile({
-          ...row,
-          mustChangePassword: true,
-        });
+        const resItem = await createUserWithProfile(
+          {
+            ...row,
+            mustChangePassword: true,
+          },
+          req.user._id
+        );
         createdUsers.push(resItem.user);
       } catch (err) {
         errors.push({ row: idx + 1, email: row.email, error: err.message });

@@ -78,6 +78,7 @@ export const feeApi = {
   structures: () => unwrap(api.get('/fees/structures')),
   createStructure: (payload) => unwrap(api.post('/fees/structures', payload)),
   createConcession: (payload) => unwrap(api.post('/fees/concessions', payload)),
+  students: () => unwrap(api.get('/fees/students')),
   invoices: (params) => unwrap(api.get('/fees/invoices', { params })),
   generateBulk: (payload) => unwrap(api.post('/fees/invoices/generate', payload)),
   createSingleInvoice: (payload) => unwrap(api.post('/fees/invoices', payload)),

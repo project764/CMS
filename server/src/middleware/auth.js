@@ -13,7 +13,7 @@ async function requireAuth(req, res, next) {
     let payload;
     try {
       payload = verifyAccessToken(token);
-    } catch (err) {
+    } catch {
       return next(new AppError(401, 'UNAUTHORIZED', 'Invalid or expired access token'));
     }
 

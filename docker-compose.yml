@@ -1,7 +1,7 @@
 services:
   mongo:
     image: mongo:7
-    container_name: homeroom-mongo
+    container_name: campusone-mongo
     ports:
       - "27017:27017"
     volumes:
@@ -14,7 +14,7 @@ services:
 
   server:
     build: ./server
-    container_name: homeroom-server
+    container_name: campusone-server
     ports:
       - "5000:5000"
     environment:
@@ -33,7 +33,7 @@ services:
 
   client:
     build: ./client
-    container_name: homeroom-client
+    container_name: campusone-client
     ports:
       - "5173:5173"
     environment:

@@ -28,7 +28,7 @@ async function notifyUser({ userId, type, title, body, link = '', sendEmail = tr
         t.sendMail({
           from: env.smtpFrom,
           to: user.email,
-          subject: `[Homeroom] ${title}`,
+          subject: `[CampusOne] ${title}`,
           text: body,
         }).catch((err) => logger.warn({ err, userId }, 'Email notification failed'));
       }

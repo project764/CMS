@@ -47,7 +47,7 @@ describe('LoginPage & Role-Based Shell', () => {
     expect(screen.getByRole('button', { name: /admin/i })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: /librarian/i }));
-    expect(loginMock).toHaveBeenCalledWith('librarian@homeroom.edu', 'Password@123');
+    expect(loginMock).toHaveBeenCalledWith('librarian@campusone.edu', 'Password@123');
   });
 
   test('AppLayout renders only role-permitted navigation items', () => {
@@ -57,7 +57,7 @@ describe('LoginPage & Role-Based Shell', () => {
       </AppLayout>,
       {
         authValue: {
-          user: { _id: '1', name: 'Kavita Joshi', email: 'librarian@homeroom.edu', role: 'librarian' },
+          user: { _id: '1', name: 'Kavita Joshi', email: 'librarian@campusone.edu', role: 'librarian' },
         },
       }
     );
